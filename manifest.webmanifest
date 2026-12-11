@@ -1,0 +1,25 @@
+{
+  "name": "Løvberg Bygg og Eiendom AS",
+  "short_name": "Løvberg Bygg",
+  "description": "Løvberg Bygg og Eiendom AS tar på seg snekkerarbeid i Gjerdrum. Ring eller send en e-post og fortell hva du trenger hjelp til.",
+  "lang": "nb",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3c4a2b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

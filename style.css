@@ -1,0 +1,71 @@
+/* Fast fra Sidefabrikken: bestillingswidgeten. */
+:root { --nf-farge: #3c4a2b; }
+#nf-bestill [hidden] { display: none !important; }
+#nf-bestill button { font: inherit; padding: 0.5rem 0.9rem; margin: 0.2rem; border: 1px solid var(--nf-farge); border-radius: 6px; background: #fff; color: var(--nf-farge); cursor: pointer; }
+#nf-bestill button:disabled { opacity: 0.6; }
+#nf-bestill .nf-knapp { background: var(--nf-farge); color: #fff; }
+#nf-bestill .nf-tjeneste { display: block; width: 100%; text-align: left; }
+#nf-bestill .nf-tjeneste small, #nf-bestill .nf-vare small { display: block; color: #555; }
+#nf-bestill .nf-felt { display: block; margin: 0.5rem 0; }
+#nf-bestill input, #nf-bestill select, #nf-bestill textarea { font: inherit; padding: 0.4rem; border: 1px solid #c5cad3; border-radius: 4px; display: block; width: 100%; max-width: 24rem; }
+#nf-bestill input[type="checkbox"], #nf-bestill input[type="radio"] { display: inline-block; width: auto; margin: 0 0.4rem 0 0; vertical-align: middle; }
+#nf-bestill .nf-rad { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#nf-bestill .nf-vare { padding: 0.4rem 0; border-bottom: 1px solid #e3e6eb; }
+#nf-bestill .nf-feil, #nf-bestill .nf-utsolgt { color: #b3261e; }
+#nf-bestill .nf-test { background: #fff4e5; padding: 0.4rem 0.8rem; border-radius: 6px; }
+#nf-bestill .nf-oppsummering { font-weight: 600; }
+#nf-bestill .nf-faner { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.5rem 0 1rem; }
+#nf-bestill .nf-fane.nf-valgt, #nf-bestill .nf-dag.nf-valgt { background: var(--nf-farge); color: #fff; }
+#nf-bestill .nf-adresse { position: relative; max-width: 24rem; }
+#nf-bestill .nf-forslag { position: absolute; top: 100%; left: 0; right: 0; z-index: 10; max-height: 15rem; overflow-y: auto; background: #fff; border: 1px solid #c5cad3; border-radius: 4px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+#nf-bestill .nf-forslag button { display: block; width: 100%; margin: 0; border: 0; border-radius: 0; padding: 0.5rem 0.75rem; text-align: left; color: inherit; }
+#nf-bestill .nf-forslag button:hover, #nf-bestill .nf-forslag button:focus { background: #f4f7fb; }
+#nf-bestill .nf-dager { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.5rem 0; }
+#nf-bestill .nf-dag.nf-full { text-decoration: line-through; color: #777; border-color: #c5cad3; }
+#nf-bestill .nf-tillegg { margin: 0.5rem 0; }
+#nf-bestill .nf-sporsmal { margin: 0.8rem 0; }
+#nf-bestill .nf-hjelp { display: block; font-size: 0.875rem; color: #666; margin: 0.15rem 0 0.25rem; }
+#nf-bestill .nf-sum { font-weight: 700; font-size: 1.15rem; }
+#nf-bestill .nf-ja-nei { display: flex; gap: 1.5rem; margin-top: 0.25rem; }
+.prisliste table { border-collapse: collapse; width: 100%; max-width: 36rem; }
+.prisliste th, .prisliste td { text-align: left; padding: 0.4rem 0.6rem 0.4rem 0; border-bottom: 1px solid #e3e6eb; vertical-align: top; }
+.prisliste td:last-child, .prisliste th:last-child { text-align: right; white-space: nowrap; padding-right: 0; }
+.prisliste small { color: #555; }
+.prisliste .prisinfo { font-size: 0.875rem; color: #555; }
+
+main > section.melding, main > section.bestill { box-sizing: border-box; max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 3.5rem; }
+.nf-skjema .nf-felt { display: block; margin: 0.75rem 0; }
+.nf-skjema label, .nf-skjema legend { display: block; font-weight: 600; }
+.nf-skjema fieldset { border: 0; padding: 0; margin: 0.75rem 0; min-width: 0; }
+.nf-skjema fieldset label { font-weight: 400; }
+.nf-skjema input, .nf-skjema textarea { font: inherit; padding: 0.5rem; border: 1px solid #c5cad3; border-radius: 4px; display: block; width: 100%; max-width: 32rem; }
+.nf-skjema input[type="radio"] { display: inline-block; width: auto; margin: 0 0.4rem 0 0; vertical-align: middle; }
+.nf-skjema input:focus, .nf-skjema textarea:focus { outline: 2px solid var(--nf-farge); outline-offset: 1px; }
+.nf-skjema button { font: inherit; font-weight: 600; border: 0; cursor: pointer; padding: 0.85rem 1.5rem; border-radius: 6px; background: var(--nf-farge); color: #fff; min-height: 44px; }
+.nf-skjema .nf-info, .nf-skjema .nf-hint { font-size: 0.875rem; color: #555; }
+.nf-skjema small.nf-hint { display: block; margin: 0.15rem 0 0.25rem; }
+.nf-skjema fieldset label { display: flex; align-items: center; min-height: 44px; }
+.nf-skjema .nf-sporsmal { display: none; }
+.nf-skjema:has(input[name="gjelder"][value="sporsmal"]:checked) .nf-pris { display: none; }
+.nf-skjema:has(input[name="gjelder"][value="sporsmal"]:checked) .nf-sporsmal { display: inline; }
+.nf-skjema:has(input[name="gjelder"][value="sporsmal"]:checked) .nf-bilder { display: none; }
+.nf-skjema .nf-bilder .nf-bildevelger { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+.nf-skjema .nf-bilder label.nf-bildeknapp { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.25rem; padding: 0.5rem 1rem; box-sizing: border-box; border: 1px solid #c5cad3; border-radius: 6px; background: #fff; color: #222; font-weight: 600; cursor: pointer; }
+.nf-skjema .nf-bilder .nf-bildevelger:focus-visible + label.nf-bildeknapp { outline: 2px solid var(--nf-farge); outline-offset: 1px; }
+.nf-skjema .nf-bilder [hidden] { display: none; }
+.nf-skjema .nf-bildeliste { display: flex; gap: 0.5rem; list-style: none; padding: 0; margin: 0.5rem 0 0.25rem; max-width: 21rem; }
+.nf-skjema .nf-bildeliste:empty { display: none; }
+.nf-skjema .nf-bildeliste li { flex: 0 1 6.5rem; min-width: 0; margin: 0; padding: 0; }
+.nf-skjema .nf-bildeliste img { display: block; box-sizing: border-box; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; border: 1px solid #c5cad3; }
+.nf-skjema .nf-bildeliste button { width: 100%; min-height: 44px; margin-top: 0.25rem; padding: 0.5rem; background: #fff; color: #222; border: 1px solid #c5cad3; }
+.nf-skjema .nf-bildefeil { margin: 0.25rem 0 0; color: #b00020; font-size: 0.875rem; }
+.nf-skjema .nf-bildefeil:empty { display: none; }
+
+/* Designet */
+:root{--oliven:#3c4a2b;--oliven2:#4f6139;--hvete:#efe5c9;--halm:#e3cf98;--lys:#faf7ee;--hvit:#ffffff;--teglMork:#9c4325;--blekk:#20271a;--tekst:#3a4030;--linje:#e2d9bf}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--lys);color:var(--tekst);font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;font-size:1.0625rem;line-height:1.6}svg{display:block}img{display:block;width:100%;height:auto}h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;color:var(--blekk);font-weight:700;line-height:1.1;margin:0 0 .5em}h1{font-size:clamp(2.5rem,9.5vw,4.8rem);letter-spacing:-.015em}h2{font-size:clamp(1.8rem,5vw,2.7rem)}h3{font-size:1.3rem}p{margin:0 0 1em}ul,ol{margin:0;padding:0;list-style:none}a{color:var(--teglMork);text-underline-offset:.2em}:focus-visible{outline:3px solid var(--teglMork);outline-offset:3px}.wrap{width:100%;max-width:70rem;margin:0 auto;padding:0 1.25rem}.lite{font-size:.82rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teglMork);margin-bottom:.8rem}.topp{background:var(--oliven)}.topp .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;padding-top:.5rem;padding-bottom:.5rem}.logo{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;color:var(--hvete);text-decoration:none;font-family:Georgia,"Iowan Old Style",serif;font-weight:700;font-size:1.15rem}.logo svg{width:2.4rem;height:2.4rem;flex:none}.meny ul{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 -.8rem}.meny a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;color:var(--hvete);text-decoration:none;font-weight:600;border-radius:999px}.meny a:hover{background:rgba(239,229,201,.14);color:var(--hvit)}.meny a.meny-ring{background:var(--halm);color:var(--blekk)}.meny a.meny-ring:hover{background:var(--hvete);color:var(--blekk)}.knapp{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:.85rem 1.55rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--teglMork);background:var(--teglMork);color:var(--hvit);line-height:1.2;transition:background-color .15s ease}.knapp:hover{background:#86381e;border-color:#86381e;color:var(--hvit)}.knapp svg{width:1.2rem;height:1.2rem;flex:none}.knapp-hul{background:transparent;color:var(--oliven);border-color:var(--oliven)}.knapp-hul:hover{background:var(--oliven);border-color:var(--oliven);color:var(--hvit)}.knapper{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}.hero{background:var(--hvete);padding:3rem 0 0;overflow:hidden}.hero .wrap{display:grid;gap:1.5rem}.ingress{font-size:1.2rem;max-width:34rem}.landskap{width:100%;height:auto;margin-top:1.5rem}.seksjon{padding:4.5rem 0}.tjeneste{display:grid;gap:2rem;align-items:stretch}.tjeneste-kort{background:var(--hvit);border:1px solid var(--linje);border-radius:1.25rem;padding:2rem 1.6rem;box-shadow:0 22px 44px -34px rgba(32,39,26,.5)}.tjeneste-kort h2{margin-bottom:.4rem}.tjeneste-kort p{max-width:36rem;font-size:1.1rem}.merke-kort{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;background:var(--oliven);color:var(--hvete);border-radius:1.25rem;padding:2rem 1.6rem}.merke-kort h3{color:var(--hvit);font-size:1.6rem;margin:0}.merke-kort svg{width:5rem;height:auto}.tidslinje{display:grid;gap:0;max-width:40rem;margin-top:2rem}.tidslinje li{position:relative;padding:0 0 2rem 3.5rem}.tidslinje li::before{content:"";position:absolute;left:1.1rem;top:2.5rem;bottom:0;width:2px;background:var(--halm)}.tidslinje li:last-child::before{display:none}.tidslinje .ikon{position:absolute;left:0;top:0}.tidslinje h3{margin:.35rem 0 .35rem}.tidslinje p{margin:0}.ikon{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--oliven);color:var(--hvete)}.ikon svg{width:1.25rem;height:1.25rem}.prosess{background:var(--hvit);border-top:1px solid var(--linje);border-bottom:1px solid var(--linje)}.prosess-grid{display:grid;gap:2rem}.kontakt-kort{display:grid;gap:1.5rem;background:var(--oliven);color:var(--hvete);border-radius:1.5rem;padding:2.5rem 1.5rem;position:relative;overflow:hidden}.kontakt-kort h2{color:var(--hvit)}.kontakt-kort .lite{color:var(--halm)}.kontakt-kort p{max-width:32rem;font-size:1.1rem}.kontakt-kort .knapp{background:var(--halm);border-color:var(--halm);color:var(--blekk)}.kontakt-kort .knapp:hover{background:var(--hvete);border-color:var(--hvete);color:var(--blekk)}.kontakt-kort .knapp-hul{background:transparent;border-color:var(--hvete);color:var(--hvete)}.kontakt-kort .knapp-hul:hover{background:rgba(239,229,201,.12);color:var(--hvit)}.kontakt-kort::after{content:"";position:absolute;right:-5rem;bottom:-5rem;width:16rem;height:16rem;border-radius:50%;background:rgba(227,207,152,.12)}.kontakt-kort>div{position:relative;z-index:1}.bunn{background:var(--blekk);color:#d7dccb;padding:3rem 0 2rem}.bunn-grid{display:grid;gap:1.75rem}.bunn-tittel{font-family:"Segoe UI",system-ui,sans-serif;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--halm);font-weight:700;margin-bottom:.6rem}.bunn ul a{display:inline-flex;align-items:center;min-height:44px;color:#f1eee2}.bunn ul a:hover{color:var(--halm)}section.melding{padding:3rem 0}.nf-skjema{display:grid;gap:1rem;max-width:36rem;background:var(--hvit);border:1px solid var(--linje);border-radius:1.25rem;padding:1.75rem 1.5rem}.nf-skjema label{display:block;font-weight:600;color:var(--blekk);margin-bottom:.35rem}.nf-skjema input,.nf-skjema textarea{width:100%;font:inherit;min-height:48px;padding:.8rem 1rem;border:1.5px solid var(--linje);border-radius:.6rem;background:var(--lys);color:var(--blekk)}.nf-skjema button.knapp{cursor:pointer;justify-self:start}@media (min-width:56rem){.meny ul{margin:0}.hero{padding-top:5rem}.tjeneste{grid-template-columns:1.4fr .6fr;gap:1.5rem}.prosess-grid{grid-template-columns:.8fr 1.2fr;gap:4rem}.seksjon{padding:6rem 0}.kontakt-kort{grid-template-columns:1.3fr .7fr;align-items:center;padding:3.5rem}.bunn-grid{grid-template-columns:1.5fr 1fr 1fr}}@media (prefers-reduced-motion:reduce){.knapp{transition:none}}
+
+/* Fast fra Sidefabrikken */
+.forhandsstripe { display: block !important; position: relative !important; z-index: 2147483647 !important; background: #b3261e !important; color: #fff !important; text-align: center !important; padding: 0.5rem 1rem !important; font: 600 1rem/1.4 system-ui, sans-serif !important; visibility: visible !important; opacity: 1 !important; max-height: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; margin: 0 !important; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; width: auto !important; transform: none !important; clip-path: none !important; filter: none !important; text-indent: 0 !important; font-size: 1rem !important; }
+.nf-byra { display: block !important; position: static !important; inset: auto !important; z-index: auto !important; background: #fff !important; color: #4a5160 !important; text-align: center !important; padding: 0.75rem 1rem !important; margin: 0 !important; width: auto !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; visibility: visible !important; opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; font: 400 0.875rem/1.5 system-ui, sans-serif !important; letter-spacing: normal !important; text-indent: 0 !important; text-transform: none !important; }
+.nf-byra a { display: inline !important; position: static !important; color: inherit !important; text-decoration: underline !important; font: inherit !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+.nf-felle { display: none !important; position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
